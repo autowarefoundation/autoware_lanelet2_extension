@@ -158,7 +158,7 @@ TEST(TestSuite, BusStopAreInstantiation)  // NOLINT for gtest
   auto bus_stop_area_reg_elem = lanelet::autoware::format_v2::BusStopArea::make(
     getId(), lanelet::AttributeMap(), convertToVector(polygon));
   EXPECT_EQ(bus_stop_area_reg_elem->busStopAreas().size(), 1);
-  EXPECT_NO_THROW(bus_stop_area_reg_elem->busStopAreas().at(0));
+  EXPECT_NO_THROW(static_cast<void>(bus_stop_area_reg_elem->busStopAreas().at(0)));
   const auto bus_stop_area = bus_stop_area_reg_elem->busStopAreas().at(0);
 }
 
