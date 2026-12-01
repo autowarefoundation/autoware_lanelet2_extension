@@ -3,11 +3,13 @@ project(autoware_lanelet2_extension_python)
 
 find_package(autoware_cmake REQUIRED)
 find_package(python_cmake_module REQUIRED)
+# FindBoostPython.cmake comes from mrt_cmake_modules. Find mrt_cmake_modules before autoware_package()
+# finds Lanelet2. After the Lanelet2 configuration finds it, find_package(mrt_cmake_modules) returns early
+# and does not add the module path.
+find_package(mrt_cmake_modules REQUIRED)
 
 autoware_package()
 
-# FindBoostPython.cmake comes from mrt_cmake_modules.
-find_package(mrt_cmake_modules REQUIRED)
 find_package(BoostPython REQUIRED)
 
 include_directories(
