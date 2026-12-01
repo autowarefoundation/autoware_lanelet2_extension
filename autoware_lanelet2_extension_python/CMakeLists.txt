@@ -6,6 +6,8 @@ find_package(python_cmake_module REQUIRED)
 
 autoware_package()
 
+# FindBoostPython.cmake comes from mrt_cmake_modules.
+find_package(mrt_cmake_modules REQUIRED)
 find_package(BoostPython REQUIRED)
 
 include_directories(
