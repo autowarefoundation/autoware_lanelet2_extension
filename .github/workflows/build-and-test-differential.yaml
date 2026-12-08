@@ -36,8 +36,10 @@ jobs:
         include:
           - rosdistro: humble
             container: ros:humble
+            build-depends-repos: build_depends.repos
           - rosdistro: jazzy
             container: ros:jazzy
+            build-depends-repos: build_depends.repos
     steps:
       - name: Set PR fetch depth
         run: echo "PR_FETCH_DEPTH=$(( ${{ github.event.pull_request.commits }} + 1 ))" >> "${GITHUB_ENV}"
@@ -64,6 +66,7 @@ jobs:
         with:
           rosdistro: ${{ matrix.rosdistro }}
           target-packages: ${{ steps.get-modified-packages.outputs.modified-packages }}
+          build-depends-repos: ${{ matrix.build-depends-repos }}
 
       - name: Test
         id: test
@@ -72,6 +75,7 @@ jobs:
         with:
           rosdistro: ${{ matrix.rosdistro }}
           target-packages: ${{ steps.get-modified-packages.outputs.modified-packages }}
+          build-depends-repos: ${{ matrix.build-depends-repos }}
 
       - name: Upload coverage to CodeCov
         if: ${{ steps.test.outputs.coverage-report-files != '' && matrix.rosdistro == 'jazzy' }}
