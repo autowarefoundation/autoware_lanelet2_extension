@@ -28,8 +28,10 @@ jobs:
         include:
           - rosdistro: humble
             container: ros:humble
+            build-depends-repos: build_depends.repos
           - rosdistro: jazzy
             container: ros:jazzy
+            build-depends-repos: build_depends.repos
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -52,6 +54,7 @@ jobs:
         with:
           rosdistro: ${{ matrix.rosdistro }}
           target-packages: ${{ steps.get-self-packages.outputs.self-packages }}
+          build-depends-repos: ${{ matrix.build-depends-repos }}
 
       - name: Test
         if: ${{ steps.get-self-packages.outputs.self-packages != '' }}
@@ -60,6 +63,7 @@ jobs:
         with:
           rosdistro: ${{ matrix.rosdistro }}
           target-packages: ${{ steps.get-self-packages.outputs.self-packages }}
+          build-depends-repos: ${{ matrix.build-depends-repos }}
 
       - name: Upload coverage to CodeCov
         if: ${{ steps.test.outputs.coverage-report-files != '' && matrix.rosdistro == 'jazzy' }}
