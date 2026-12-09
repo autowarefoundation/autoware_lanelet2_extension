@@ -12,6 +12,9 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
@@ -19,6 +22,10 @@ concurrency:
 jobs:
   require-label:
     if: ${{ github.event_name == 'pull_request' }}
+    # require-label reads the labels of the PR with the API.
+    permissions:
+      contents: read
+      pull-requests: read
     uses: autowarefoundation/autoware-github-actions/.github/workflows/require-label.yaml@v1
     with:
       label: run:build-and-test-differential
