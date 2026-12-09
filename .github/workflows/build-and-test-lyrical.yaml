@@ -10,6 +10,8 @@ on:
   push:
     branches:
       - main
+  schedule:
+    - cron: 0 0 * * *
   workflow_dispatch:
 
 permissions:
@@ -32,7 +34,7 @@ jobs:
 
   build-and-test-lyrical:
     needs: require-label
-    # require-label is skipped on push and workflow_dispatch. Without !cancelled(), this job is skipped with it.
+    # require-label is skipped on push, schedule and workflow_dispatch. Without !cancelled(), this job is skipped with it.
     if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.require-label.outputs.result == 'true') }}
     runs-on: ubuntu-24.04
     container: ros:lyrical
