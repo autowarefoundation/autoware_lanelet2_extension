@@ -2,8 +2,8 @@
 Changelog for package autoware_lanelet2_extension_python
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.4.0 (2026-12-14)
+------------------
 * fix(autoware_lanelet2_extension_python): find mrt_cmake_modules for FindBoostPython (`#126 <https://github.com/autowarefoundation/autoware_lanelet2_extension/issues/126>`_)
   * fix(autoware_lanelet2_extension_python): find mrt_cmake_modules for FindBoostPython
   FindBoostPython.cmake comes from mrt_cmake_modules. The package found

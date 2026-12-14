@@ -2,8 +2,8 @@
 Changelog for package autoware_lanelet2_extension
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.4.0 (2026-12-14)
+------------------
 * feat(autoware_lanelet2_extension): export the CMake target of the library (`#128 <https://github.com/autowarefoundation/autoware_lanelet2_extension/issues/128>`_)
   * feat(autoware_lanelet2_extension): export the CMake target of the library
   autoware_lanelet2_extension calls autoware_ament_auto_package(EXPORT_LIBRARY_TARGETS USE_SCOPED_HEADER_INSTALL_DIR) instead of ament_auto_package(USE_SCOPED_HEADER_INSTALL_DIR). The package now installs a CMake export file, and consumers can link ${autoware_lanelet2_extension_TARGETS}. The classic variables stay, and the headers stay in include/autoware_lanelet2_extension.
