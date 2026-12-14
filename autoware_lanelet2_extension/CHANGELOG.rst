@@ -2,6 +2,40 @@
 Changelog for package autoware_lanelet2_extension
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* feat(autoware_lanelet2_extension): export the CMake target of the library (`#128 <https://github.com/autowarefoundation/autoware_lanelet2_extension/issues/128>`_)
+  * feat(autoware_lanelet2_extension): export the CMake target of the library
+  autoware_lanelet2_extension calls autoware_ament_auto_package(EXPORT_LIBRARY_TARGETS USE_SCOPED_HEADER_INSTALL_DIR) instead of ament_auto_package(USE_SCOPED_HEADER_INSTALL_DIR). The package now installs a CMake export file, and consumers can link ${autoware_lanelet2_extension_TARGETS}. The classic variables stay, and the headers stay in include/autoware_lanelet2_extension.
+  The flag needs autoware_cmake 1.5.0, so package.xml requires that version.
+  * chore: drop the version requirement on autoware_cmake
+  The version_gte attribute only reaches the Debian packages that bloom generates for the ROS build farm. rosdep and colcon ignore it, and autoware.repos pins autoware_cmake 1.5.0.
+  * ci: use build_depends.repos in the build and test workflows
+  The sync configuration deleted the build-depends-repos lines from the two workflow templates, so the CI never imported build_depends.repos. It installed every dependency with rosdep from the ROS build farm instead. Keep the template lines, so the CI builds the repositories in build_depends.repos from source.
+  ---------
+* fix(autoware_lanelet2_extension): build the test with GCC 15 (`#125 <https://github.com/autowarefoundation/autoware_lanelet2_extension/issues/125>`_)
+  The libstdc++ of GCC 15 marks std::vector::at as [[nodiscard]]. The
+  test discarded its result inside EXPECT_NO_THROW and failed with
+  -Werror=unused-result. Cast the result to void.
+* chore: remove Kosuke Takeuchi from package maintainers (`#121 <https://github.com/autowarefoundation/autoware_lanelet2_extension/issues/121>`_)
+* fix(autoware_lanelet2_extension): resample a zero-length bound segment as a point (`#119 <https://github.com/autowarefoundation/autoware_lanelet2_extension/issues/119>`_)
+  overwriteLaneletsCenterline -- which the map loader runs on every lanelet --
+  resamples both bounds and interpolates along each segment, dividing by its
+  length. A bound that steps from one point to another on the very same spot
+  makes that 0 / 0, and the lanelet's whole centerline, and its length, NaN.
+  CARLA's Town10HD_Opt has ten such bounds; with them, a NaN lanelet length sent
+  autoware_lanelet2_utils' preceding-lane search round the town's ring until the
+  behavior planner overflowed its stack.
+  findNearestIndexPair picks a zero-length segment whenever the target length
+  lands on its end, the start of the bound included. Such a segment is now a
+  point. copyZ, which divides by a segment length the same way, gets the same
+  guard. Both are fixed in utilities.cpp and in the copies in deprecated.cpp,
+  which is what overwriteLaneletsCenterline calls.
+  Claude-Session: https://claude.ai/code/session_01L13FS74SkjxP2yAktfzKhj
+  Co-authored-by: Masaya Kataoka <cld-masaya.kataoka@tier4.jp>
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Kosuke Takeuchi, Masaya Kataoka, Mete Fatih Cırıt
+
 1.3.0 (2026-09-22)
 ------------------
 * feat(visualization): draw obstacle_removal_area as 3D wireframe with info label (`#115 <https://github.com/autowarefoundation/autoware_lanelet2_extension/issues/115>`_)

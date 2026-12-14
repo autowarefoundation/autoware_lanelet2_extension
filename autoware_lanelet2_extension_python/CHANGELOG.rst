@@ -2,6 +2,36 @@
 Changelog for package autoware_lanelet2_extension_python
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* fix(autoware_lanelet2_extension_python): find mrt_cmake_modules for FindBoostPython (`#126 <https://github.com/autowarefoundation/autoware_lanelet2_extension/issues/126>`_)
+  * fix(autoware_lanelet2_extension_python): find mrt_cmake_modules for FindBoostPython
+  FindBoostPython.cmake comes from mrt_cmake_modules. The package found
+  it only because the package configuration of Lanelet2 leaks the
+  module path of mrt_cmake_modules. Find mrt_cmake_modules directly and
+  declare it as a build dependency, so the build does not depend on
+  that leak.
+  * fix(autoware_lanelet2_extension_python): declare mrt_cmake_modules as a buildtool dependency
+  mrt_cmake_modules gives CMake modules, like python_cmake_module.
+  lanelet2_python declares it as a buildtool_depend too.
+  * fix(autoware_lanelet2_extension_python): find mrt_cmake_modules before Lanelet2
+  The Lanelet2 configuration finds mrt_cmake_modules when it is not found
+  yet, and then resets CMAKE_MODULE_PATH once the leak of mrt_cmake_modules
+  is fixed. A later find_package(mrt_cmake_modules) returns early at its
+  include guard and does not add the module path, so FindBoostPython.cmake
+  is not found. Find mrt_cmake_modules before autoware_package() finds the
+  dependencies, so the result does not depend on the order in package.xml.
+  * style(pre-commit): autofix
+  ---------
+  Co-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>
+* chore: sync files (`#65 <https://github.com/autowarefoundation/autoware_lanelet2_extension/issues/65>`_)
+  * chore: sync files
+  * style(pre-commit): autofix
+  ---------
+  Co-authored-by: github-actions <github-actions@github.com>
+  Co-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>
+* Contributors: Mete Fatih Cırıt, awf-autoware-bot[bot]
+
 1.3.0 (2026-09-22)
 ------------------
 
