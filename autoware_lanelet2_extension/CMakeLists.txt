@@ -51,6 +51,8 @@ if(BUILD_TESTING)
   target_link_libraries(route-test ${PROJECT_NAME}_lib ${tf2_LIBRARIES})
   ament_add_ros_isolated_gtest(normalize-radian test/src/test_normalize_radian.cpp)
   target_link_libraries(normalize-radian ${PROJECT_NAME}_lib ${tf2_LIBRARIES})
+  ament_add_ros_isolated_gtest(visualization-test test/src/test_visualization.cpp)
+  target_link_libraries(visualization-test ${PROJECT_NAME}_lib ${tf2_LIBRARIES})
 endif()
 
 autoware_ament_auto_package(EXPORT_LIBRARY_TARGETS USE_SCOPED_HEADER_INSTALL_DIR)

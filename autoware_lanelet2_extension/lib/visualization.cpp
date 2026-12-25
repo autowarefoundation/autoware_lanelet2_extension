@@ -107,7 +107,7 @@ void initLightMarker(visualization_msgs::msg::Marker * marker, const std::string
   marker->ns = ns;
   marker->id = 0;
   marker->lifetime = rclcpp::Duration(0, 0);
-  marker->type = visualization_msgs::msg::Marker::SPHERE;
+  marker->type = visualization_msgs::msg::Marker::SPHERE_LIST;
   marker->scale.x = s;
   marker->scale.y = s;
   marker->scale.z = s;
@@ -120,34 +120,27 @@ bool inputLightMarker(visualization_msgs::msg::Marker * marker, const lanelet::C
     return false;
   }
 
-  marker->id = static_cast<int32_t>(p.id());
+  geometry_msgs::msg::Point point;
+  point.x = p.x();
+  point.y = p.y();
+  point.z = p.z();
+  marker->points.push_back(point);
 
-  marker->pose.position.x = p.x();
-  marker->pose.position.y = p.y();
-  marker->pose.position.z = p.z();
-
-  marker->color.r = 0.0f;
-  marker->color.g = 0.0f;
-  marker->color.b = 0.0f;
-  marker->color.a = 0.3f;
-
+  std_msgs::msg::ColorRGBA color;
+  color.a = 0.3f;
   if (isAttributeValue(p, "color", "red")) {
-    marker->color.r = 0.3f;
-    marker->color.g = 0.0f;
-    marker->color.b = 0.0f;
+    color.r = 0.3f;
   } else if (isAttributeValue(p, "color", "green")) {
-    marker->color.r = 0.0f;
-    marker->color.g = 0.3f;
-    marker->color.b = 0.0f;
+    color.g = 0.3f;
   } else if (isAttributeValue(p, "color", "yellow")) {
-    marker->color.r = 0.3f;
-    marker->color.g = 0.3f;
-    marker->color.b = 0.0f;
+    color.r = 0.3f;
+    color.g = 0.3f;
   } else {
-    marker->color.r = 0.3f;
-    marker->color.g = 0.3f;
-    marker->color.b = 0.3f;
+    color.r = 0.3f;
+    color.g = 0.3f;
+    color.b = 0.3f;
   }
+  marker->colors.push_back(color);
   return true;
 }
 
@@ -515,15 +508,16 @@ visualization_msgs::msg::MarkerArray autowareTrafficLightsAsMarkerArray(
       lanelet::ConstLineString3d l = static_cast<lanelet::ConstLineString3d>(ls);
       for (const auto & pt : l) {
         if (pt.hasAttribute("color")) {
-          if (
-            !exists(traffic_light_triangle_id_list, pt.id()) && inputLightMarker(&marker_sph, pt)) {
-            marker_sph.id++;
-            tl_marker_array.markers.push_back(marker_sph);
+          if (!exists(traffic_light_id_list, pt.id()) && inputLightMarker(&marker_sph, pt)) {
             traffic_light_id_list.insert(pt.id());
           }
         }
       }
     }
+  }
+
+  if (!marker_sph.points.empty()) {
+    tl_marker_array.markers.push_back(marker_sph);
   }
 
   return tl_marker_array;
