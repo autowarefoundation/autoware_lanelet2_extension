@@ -489,6 +489,10 @@ visualization_msgs::msg::MarkerArray autowareTrafficLightsAsMarkerArray(
   std::unordered_set<lanelet::Id> traffic_light_id_list{};
 
   for (const auto & tl : tl_reg_elems) {
+    // each marker holds only the lights newly added by this regulatory element
+    marker_tri.points.clear();
+    marker_tri.colors.clear();
+
     const auto lights = tl->trafficLights();
     for (const auto & lsp : lights) {
       if (lsp.isLineString() && !exists(traffic_light_triangle_id_list, lsp.id())) {  // traffic
@@ -502,7 +506,9 @@ visualization_msgs::msg::MarkerArray autowareTrafficLightsAsMarkerArray(
         traffic_light_triangle_id_list.insert(lsp.id());
       }
     }
-    tl_marker_array.markers.push_back(marker_tri);
+    if (!marker_tri.points.empty()) {
+      tl_marker_array.markers.push_back(marker_tri);
+    }
 
     lanelet::ConstLineStrings3d light_bulbs = tl->lightBulbs();
     for (const auto & ls : light_bulbs) {
